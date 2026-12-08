@@ -129,21 +129,21 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, .9fr);
   align-items: center;
-  gap: clamp(2rem, 7vw, 6.8rem);
-  padding-block: clamp(3.15rem, 7.1vw, 6.45rem);
+  gap: clamp(1.65rem, 5.5vw, 5.5rem);
+  padding-block: clamp(2.1rem, 3.3vw, 3.3rem);
 }
 
 .hero__name {
-  margin-bottom: 1.3rem;
+  margin-bottom: .8rem;
   color: var(--gold);
-  font-size: clamp(1.1rem, 2.3vw, 1.6rem);
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
   font-weight: 640;
   letter-spacing: -.022em;
 }
 
 .hero h1 {
   max-width: 12em;
-  font-size: clamp(3rem, 6.2vw, 6rem);
+  font-size: clamp(3rem, 5vw, 4.7rem);
   letter-spacing: -.063em;
   line-height: .99;
   text-wrap: wrap;
@@ -159,8 +159,31 @@ img {
 
 .hero .lede {
   max-width: 34rem;
-  margin-top: 1.5rem;
+  margin-top: 1.05rem;
+  font-size: clamp(1.02rem, 1.47vw, 1.2rem);
 }
+
+.hero__copy > .actions { gap: .5rem; margin-top: 1.05rem; }
+.hero__copy > .actions .button { padding-inline: .72rem; }
+
+.hero__proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .45rem 1rem;
+  max-width: 34rem;
+  margin-top: 1rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+}
+.hero__proof a {
+  display: block;
+  min-height: 2.75rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.hero__proof a:hover strong { text-decoration: underline; }
+.hero__proof strong { font-size: .92rem; }
+.hero__proof span { display: block; color: var(--subtle); font-size: .81rem; }
 
 .actions {
   display: flex;
@@ -671,11 +694,10 @@ html:has(.dashboard-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 42rem) {
   .hero, .project-row, .perspective, .about-story, .case-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 2rem; padding-block: 2.4rem 2.6rem; }
-  .hero__name { margin-bottom: .9rem; }
-  .hero h1 { max-width: 14em; font-size: clamp(2.92rem, 11.4vw, 4.35rem); }
-  .hero .lede { margin-top: 1rem; }
-  .hero__portrait { justify-self: start; max-width: 21rem; }
+  .hero { gap: 1.4rem; padding-block: 1.75rem; }
+  .hero h1 { max-width: 14em; font-size: clamp(2.52rem, 10.6vw, 4rem); }
+  .hero .lede { margin-top: .85rem; }
+  .hero__portrait { justify-self: start; width: min(100%, 15rem); }
   .hero__portrait img { aspect-ratio: 1; object-position: center 16%; }
   .actions { margin-top: 1.25rem; }
   .section-heading { gap: .2rem 1.2rem; padding-bottom: .2rem; }
@@ -719,4 +741,30 @@ html:has(.dashboard-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.resume-contact { margin-bottom: 2rem; }
+.resume-section + .resume-section { margin-top: 2rem; }
+.resume-section h2 { margin-bottom: .8rem; }
+.resume-entries {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resume-entries h3 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); }
+
+@media print {
+  .resume-page { color-scheme: light; color: #222; background: #fff; font: 10pt/1.35 var(--body); }
+  .resume-page .site-header, .resume-page .site-footer { display: none; }
+  .resume-page .page { width: auto; padding: 0; }
+  .resume-page :is(.page-intro, .resume-section) { margin: 0 0 .7rem; }
+  .resume-page .page-intro h1 { font-size: 22pt; margin-block: 0 .2rem; }
+  .resume-page :is(.page-intro .lede, .label, .resume-section a, .resume-contact a) { color: #222; font-size: inherit; }
+  .resume-page .resume-contact { margin-bottom: .65rem; }
+  .resume-page .resume-section h2 { font-size: 14pt; margin-bottom: .3rem; }
+  .resume-page .resume-entries { gap: .35rem; }
+  .resume-page .resume-entries h3 { font-size: 11pt; }
+  .resume-page .resume-entries li { break-inside: avoid; }
 }

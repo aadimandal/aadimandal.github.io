@@ -11,8 +11,19 @@ description: "Aaditya Mandal brings quantitative economics and hands-on operatio
       <p class="lede">I’m a Purdue MSBAIM candidate with training in quantitative economics and experience leading campus operations. I build models, test assumptions, and weigh the tradeoffs a team will face when it acts.</p>
       <div class="actions">
         <a class="button button--primary" href="#projects">Explore my work</a>
-        <a class="button" href="{{ '/about/' | relative_url }}">About me</a>
+        <a class="button" href="{{ '/resume/' | relative_url }}">Résumé</a>
+        <a class="button" href="{{ site.linkedin }}">LinkedIn</a>
       </div>
+      <nav class="hero__proof" aria-label="Featured project evidence">
+        {% assign featured_projects = site.data.projects | slice: 0, 2 %}
+        {% for project in featured_projects %}
+        {% assign lead_metric = project.highlights | first %}
+        <a href="#{{ project.slug }}">
+          <strong>{% if forloop.first %}{{ project.short_area | escape }}{% else %}{{ project.area | escape }}{% endif %}</strong>
+          <span>{{ lead_metric.value | escape }} · {{ lead_metric.label | escape }}</span>
+        </a>
+        {% endfor %}
+      </nav>
     </div>
     <figure class="hero__portrait">
       <img src="{{ site.image | relative_url }}" alt="Aaditya Mandal in a navy suit" width="900" height="1125" fetchpriority="high">
