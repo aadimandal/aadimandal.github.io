@@ -24,4 +24,13 @@
   {% include workflow.html project=visual_project compact=true %}
   <figcaption><strong>20% fewer late starts</strong> over two quarters. The operation maintained 95%+ on-time game completion.</figcaption>
 </figure>
+{% else %}
+<figure class="work-visual">
+  {% if visual_project.preview %}
+  <img src="{{ visual_project.preview | relative_url }}" alt="{{ visual_project.preview_alt | escape }}" width="{{ visual_project.preview_width }}" height="{{ visual_project.preview_height }}" loading="lazy" decoding="async">
+  {% else %}
+  {% include workflow.html project=visual_project compact=true %}
+  {% endif %}
+  <figcaption>{{ visual_project.visual_caption | escape }}</figcaption>
+</figure>
 {% endcase %}

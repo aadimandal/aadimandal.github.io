@@ -1,0 +1,46 @@
+---
+layout: case-study
+title: Workforce AI — Workforce Decision Intelligence
+project: workforce-ai
+permalink: /projects/workforce-ai/
+description: "A local workforce planning prototype that forecasts demand, compares staffing options, and keeps operating decisions under human review."
+lede: "How can managers plan for uncertain demand, then adapt when a schedule they’ve already agreed to needs to change?"
+metrics_label: Validation
+metrics:
+  - value: "3"
+    label: Fictional scenarios checked with separate calculations
+  - value: "1,702"
+    label: Python tests passed in the local prototype regression suite
+---
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">Planning through uncertainty</h2>
+    <p>A forecast tells a manager when demand may rise. Building a schedule also takes role requirements, availability, wage limits, and commitments people are counting on. I wanted the prototype to make those constraints visible when a manager compared a coverage gap with the cost of closing it.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <p>I extended a shared team foundation with a React and FastAPI onboarding workflow. I built the checklist that translates operating rules into model inputs, checks their units and scope, and records what the manager approves. The workflow calls the shared Python engines and keeps the selected assumptions with each result.</p>
+  </section>
+</div>
+
+{% assign workforce_ai = site.data.projects | where: 'slug', page.project | first %}
+<figure id="workflow" class="case-figure" tabindex="-1">
+  {% include workflow.html project=workforce_ai %}
+  <figcaption>Managers review the inputs before running the forecast and staffing calculation. In the scheduling workflow, a separate approval step governs changes to employee commitments.</figcaption>
+</figure>
+
+<div class="case-grid case-analysis" id="method" tabindex="-1">
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Checking what the plan actually covers</h2>
+    <p>I ran fictional scenarios with demand histories, operating calendars, and role requirements. Separate calculations checked the forecast time slots, role coverage, paid hours, and modeled wages. I also checked what a revision would affect. Changing a wage can preserve the forecast evidence while requiring a new staffing calculation.</p>
+  </section>
+  <section aria-labelledby="decision">
+    <h2 id="decision">What changes when someone is absent?</h2>
+    <p>The scheduling workflow uses reviewed availability and role eligibility to assign named staff. In a fictional absence scenario, the manager can see what the repair preserves, which shifts would change, and how wages and cancellation pay affect the cost. Protected commitments stay in place unless the manager explicitly releases them.</p>
+  </section>
+</div>
+
+<section class="case-limitations" aria-labelledby="limits">
+  <h2 id="limits" tabindex="-1">Where the prototype stands</h2>
+  <p>The tested local demo uses deterministic assistance with model providers disabled. In a held-out evaluation, experimental language onboarding often asked for clarification on straightforward requests. The structured checklist remains the supported route for the demo. Independent installation, manager usability, and outcomes in a live operation still need evaluation.</p>
+</section>

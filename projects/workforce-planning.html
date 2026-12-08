@@ -1,0 +1,46 @@
+---
+layout: case-study
+title: Workforce Planning & Demand Optimization
+project: workforce-planning
+permalink: /projects/workforce-planning/
+description: "A Purdue graduate industry practicum that used historical demand and optimization to compare staffing coverage and modeled labor costs."
+lede: "How can a service business staff for busy booking periods while managing labor costs and operating constraints?"
+metrics_label: Planning scope
+metrics:
+  - value: "4 weeks"
+    label: Rolling staffing outlook
+  - value: "30 min"
+    label: Planning interval for demand and staffing requirements
+---
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">Planning for uneven demand</h2>
+    <p>Through Purdue University’s Daniels School of Business, our graduate practicum team worked with a service business whose booking demand varied by day and time. Managers needed enough staff when bookings peaked, a clear estimate of what each plan would cost, and room to adjust as new information arrived.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <p>I profiled the historical data, compared staffing alternatives, and explained the trade-offs behind our recommendations. I focused on how each option changed expected staffing coverage and modeled wages, which helped frame the choice of a plan to evaluate in a pilot.</p>
+  </section>
+</div>
+
+{% assign workforce_planning = site.data.projects | where: 'slug', page.project | first %}
+<figure id="workflow" class="case-figure" tabindex="-1">
+  {% include workflow.html project=workforce_planning %}
+  <figcaption>Booking history informed the demand forecast. The forecast fed a separate staffing model that proposed headcounts and shifts for manager review.</figcaption>
+</figure>
+
+<div class="case-grid case-analysis" id="method" tabindex="-1">
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Testing demand and coverage separately</h2>
+    <p>We used histogram gradient boosting to forecast booking workload by half-hour at several upper quantiles, giving managers a choice of how much protection to plan for. In the historical replay, we fit the model on records preceding each planning date and compared its forecasts with the workload recorded afterward. We measured how often workload stayed at or below the forecast and how often proposed staffing could cover it among intervals within facility capacity.</p>
+  </section>
+  <section aria-labelledby="decision">
+    <h2 id="decision">Comparing shifts and modeled wages</h2>
+    <p>We converted forecasts to staffing requirements and used mixed-integer optimization to select shift patterns under operating and paid-hour constraints. Our Python desktop prototype let managers compare coverage and wage estimates, export the alternatives to Excel, and refresh the four-week plan with updated booking history while preserving agreed staffing. Managers would assign employees separately.</p>
+  </section>
+</div>
+
+<section class="case-limitations" aria-labelledby="limits">
+  <h2 id="limits" tabindex="-1">What an operating pilot would need to establish</h2>
+  <p>Bookings were a proxy for workload. The historical replay and modeled wages supported comparing alternatives under the same assumptions. A supervised pilot with a verified current data feed would be needed to evaluate actual attendance, staff availability, and payroll.</p>
+</section>

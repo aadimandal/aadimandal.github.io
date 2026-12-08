@@ -1,9 +1,10 @@
 {% assign folder_project = include.project %}
+{% assign folder_primary = folder_project.dashboard | default: folder_project.demo %}
 <details class="project-folder project-folder--glass">
   <summary class="project-folder__summary" data-liquid-control>
     <span class="project-folder__back" aria-hidden="true"></span>
     <span class="project-folder__sheet" aria-hidden="true"></span>
-    {% if folder_project.dashboard and folder_project.repository %}
+    {% if folder_primary and folder_project.repository %}
     <span class="project-folder__sheet project-folder__sheet--offset" aria-hidden="true"></span>
     {% endif %}
     <span class="project-folder__front" aria-hidden="true"></span>
@@ -11,7 +12,13 @@
   </summary>
   <ul class="project-folder__files">
     {% if folder_project.dashboard %}<li><a href="{{ folder_project.dashboard }}">Tableau dashboard</a></li>{% endif %}
+    {% if folder_project.demo %}<li><a href="{{ folder_project.demo }}">Live visualization</a></li>{% endif %}
     {% if folder_project.repository %}<li><a href="{{ folder_project.repository }}">Project repository</a></li>{% endif %}
-    {% if folder_project.slug == 'operations' %}<li><a href="{{ folder_project.url | relative_url }}#workflow">Recreation workflow</a></li>{% endif %}
+    {% if folder_project.slug == 'operations' %}
+    <li><a href="{{ folder_project.url | relative_url }}#workflow">Recreation workflow</a></li>
+    {% elsif folder_project.workflow and folder_primary == nil and folder_project.repository == nil %}
+    <li><a href="{{ folder_project.url | relative_url }}#workflow">{{ folder_project.workflow_title | escape }}</a></li>
+    {% endif %}
+    {% if folder_project.reference %}<li><a href="{{ folder_project.reference }}">{{ folder_project.reference_label | escape }}</a></li>{% endif %}
   </ul>
 </details>

@@ -1,0 +1,49 @@
+---
+layout: case-study
+title: The Last Minute — One Minute. A Different Game.
+project: the-last-minute
+permalink: /projects/the-last-minute/
+description: "An interactive investigation of final-minute scoring and free throws across 2,627 close NCAA women’s basketball games that ended in regulation."
+lede: "How does scoring change when a close women’s college basketball game reaches 1:00?"
+image: /assets/img/the-last-minute-scoring-clock.png
+image_alt: "The Scoring Clock compares game-clock time with scoring, showing 35.1% of the final five minutes’ points in the last minute."
+metrics:
+  - value: "2,627"
+    label: Close games ending in regulation
+  - value: "35.1%"
+    label: Share of final-five-minute points scored in the last minute
+  - value: "82.8%"
+    label: Share of the scoring-rate increase from made free throws
+---
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">What changes at 1:00?</h2>
+    <p>As a former Division I sprinter, I was drawn to a question about how much the clock tells us. I looked at how points accumulated in the final five minutes of close NCAA women’s basketball games and which sources of scoring accounted for the change in the last minute.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role" tabindex="-1">My contribution</h2>
+    <p>I framed the research question, proposed the Scoring Clock, and directed design revisions. I used AI assistance to analyze and cross-check the data and to build and test the interactive story. I prepared the project for Purdue’s <a href="https://www.purdue.edu/idata/lovedata/">Boiler Up, Hammer Data Challenge</a>.</p>
+  </section>
+</div>
+
+{% assign study = site.data.projects | where: 'slug', page.project | first %}
+<figure id="preview" class="case-figure figure-image" tabindex="-1">
+  <img src="{{ study.preview | relative_url }}" alt="{{ study.preview_alt | escape }}" width="{{ study.preview_width }}" height="{{ study.preview_height }}" loading="lazy" decoding="async">
+  <figcaption>The Scoring Clock lines up five equal slices of game time with the points scored in each. Stripes identify made free throws. The live version lets readers inspect each minute.</figcaption>
+</figure>
+
+<div class="case-grid case-analysis" id="method" tabindex="-1">
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">How the sample was built</h2>
+    <p>The main sample covers seasons ending 2024–2026 and includes games tied or within five points at 5:00 that ended in regulation and passed clock and score checks. The analysis cross-checked scoring totals against a separate recount of the raw play-by-play and compared results under alternative margin, season, and overtime rules. The play-by-play came from the <a href="https://btaa.org/technology/love-data-week/data-viz-student-championship">2027 Big Ten Academic Alliance competition archive</a>.</p>
+  </section>
+  <section aria-labelledby="findings">
+    <h2 id="findings">Where the extra points came from</h2>
+    <p>The last minute held 17,109 of the 48,725 points scored in the final five minutes. Made free throws supplied 9,481 of those 17,109 points (55.4%). Comparing points per game-clock minute with the preceding four-minute average, made free throws accounted for 82.8% of the observed increase in the scoring rate.</p>
+  </section>
+</div>
+
+<section class="case-limitations" aria-labelledby="limits">
+  <h2 id="limits" tabindex="-1">What the clock can tell us</h2>
+  <p>The cohort is defined retrospectively by games that ended in regulation and had verified snapshots. The rates measure scoring per game-clock minute. Elapsed time, possessions, foul intent, and the effects of particular tactics remain outside the analysis.</p>
+</section>

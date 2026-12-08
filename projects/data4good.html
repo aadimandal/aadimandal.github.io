@@ -1,0 +1,40 @@
+---
+layout: case-study
+title: Data4Good — Competitive Machine Learning
+project: data4good
+permalink: /projects/data4good/
+description: "A 2026 Data4Good team project on call-priority classification, rare-class recall, and testing models across time."
+lede: "How can we tell whether a model will recognize infrequent call priorities when it encounters a later stream of calls?"
+---
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">Rare priorities change the evaluation</h2>
+    <p>For the 2026 Data4Good Analytics Competition, our team worked with historical calls-for-service records from Tempe, Arizona. The task was to predict the assigned priority of a call. Several priorities appeared much less often than others, so we needed to measure how well a model recognized calls within each category.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <p>I worked on predictive modeling and validation. I compared candidates on later periods, reviewed errors by priority, and checked whether changes that helped in one window held up in others. The competition was ongoing as of December 2026.</p>
+  </section>
+</div>
+
+{% assign data4good = site.data.projects | where: 'slug', page.project | first %}
+<figure id="workflow" class="case-figure" tabindex="-1" data-workflow-beam>
+  {% include workflow.html project=data4good %}
+  <figcaption>Chronological tests and class-level error reviews helped us assess whether a candidate had learned patterns that carried into later calls.</figcaption>
+</figure>
+
+<div class="case-grid case-analysis" id="method" tabindex="-1">
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Train on earlier calls, test on later calls</h2>
+    <p>We trained on earlier periods and evaluated on later quarters. For each comparison, I looked at balanced accuracy, which averages recall equally across the seven priority classes. I also reviewed which priorities the model confused. The class-level view helped us see where a change recovered missed calls and where it introduced new errors.</p>
+  </section>
+  <section aria-labelledby="decision">
+    <h2 id="decision">What would justify changing the model?</h2>
+    <p>I looked for improvements that persisted across periods and examined the tradeoffs for the specific priorities affected. A decision about which model to carry forward depended on both its average performance and the errors the new model would introduce.</p>
+  </section>
+</div>
+
+<section class="case-limitations" aria-labelledby="limits">
+  <h2 id="limits" tabindex="-1">What the historical labels can tell us</h2>
+  <p>The labels reflect priorities assigned in the past. Any operational use would require checking performance on new calls, confirming which details are available at intake, and evaluating how predictions could support dispatcher judgment.</p>
+</section>

@@ -712,6 +712,9 @@ html:has(.dashboard-dialog[open]) { overflow: hidden; }
   .wordmark { font-size: 1.1rem; }
   .site-header nav { gap: .6rem; }
   .site-header nav a { font-size: .86rem; }
+}
+
+@media (max-width: 25rem), (42rem < width <= 52rem) {
   .workflow--compact .workflow__steps { gap: .5rem; }
   .workflow--compact .workflow__steps li { padding: .48rem; font-size: .81rem; }
   .workflow--compact .workflow__steps li:not(:last-child)::after { width: calc(.5rem + 2px); }

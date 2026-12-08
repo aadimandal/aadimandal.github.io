@@ -9,9 +9,10 @@ layout: base
       <p class="label">{{ project.area }}</p>
       <h1>{{ project.title | escape }}</h1>
       <p class="lede">{{ page.lede }}</p>
-      {% if project.dashboard or project.repository %}
+      {% if project.dashboard or project.demo or project.repository %}
       <nav class="actions" aria-label="Project links">
         {% if project.dashboard %}<a class="button button--primary" href="{{ project.dashboard }}">Open Tableau dashboard</a>{% endif %}
+        {% if project.demo %}<a class="button button--primary" href="{{ project.demo }}">{{ project.demo_label | escape }}</a>{% endif %}
         {% if project.repository %}<a class="button button--compact" href="{{ project.repository }}">Project repository</a>{% endif %}
       </nav>
       {% endif %}
@@ -20,10 +21,12 @@ layout: base
       <nav class="case-index" aria-label="On this page" data-case-index>
         <p class="case-index__label">On this page</p>
         <ul>
-          <li><a class="button button--compact" href="#results">Results</a></li>
+          {% if page.metrics %}<li><a class="button button--compact" href="#results">{{ page.metrics_label | default: 'Results' | escape }}</a></li>{% endif %}
           <li><a class="button button--compact" href="#problem">Question &amp; role</a></li>
           {% if project.image %}
           <li><a class="button button--compact" href="#dashboard">Dashboard</a></li>
+          {% elsif project.preview %}
+          <li><a class="button button--compact" href="#preview">Visualization</a></li>
           {% else %}
           <li><a class="button button--compact" href="#workflow">Workflow</a></li>
           {% endif %}
@@ -33,6 +36,7 @@ layout: base
       </nav>
 
       <div class="case-reading__body">
+        {% if page.metrics %}
         <dl id="results" class="metrics" tabindex="-1">
           {% for metric in page.metrics %}
           <div>
@@ -48,6 +52,7 @@ layout: base
           </div>
           {% endfor %}
         </dl>
+        {% endif %}
         {{ content }}
       </div>
     </div>

@@ -1,0 +1,49 @@
+---
+layout: case-study
+title: Advertising Click-Through Prediction
+project: advertising-click-through
+permalink: /projects/advertising-click-through/
+description: "A Purdue QM 571 team project on ranking ad impressions by click likelihood using stratified validation and a model ensemble."
+lede: "When clicks are rare, how can a marketing team tell whether a model puts the strongest opportunities near the top?"
+metrics_label: Dataset
+metrics:
+  - value: "60,000"
+    label: Training impressions
+    animate: true
+  - value: "20,000"
+    label: Test impressions
+  - value: "1.35%"
+    label: Observed training click rate
+---
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">A ranking problem with few positive examples</h2>
+    <p>In Purdue’s QM 571 Data Mining course, our team used 34 predictors to estimate the likelihood that an ad impression would lead to a click. Just 809 training impressions recorded a click. A good ranking could help a marketing team decide which impressions to prioritize for further testing.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <p>I built the final blended model, compared candidates on stratified validation splits, and prepared the notebook that reproduced our selected submission. We used the comparison to choose which model to submit as a team.</p>
+  </section>
+</div>
+
+{% assign advertising = site.data.projects | where: 'slug', page.project | first %}
+<figure id="workflow" class="case-figure" tabindex="-1" data-workflow-beam>
+  {% include workflow.html project=advertising %}
+  <figcaption>The final model combined rankings from two model families after we compared candidates on the same validation splits.</figcaption>
+</figure>
+
+<div class="case-grid case-analysis" id="method" tabindex="-1">
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Checking a ranking across two sets of folds</h2>
+    <p>We compared logistic regression, random forest, gradient boosting, and XGBoost before testing blends. Stratified five-fold validation kept positive examples represented in each fold. We used ROC-AUC to measure how often a clicked impression ranked ahead of an unclicked one and tested finalists on a second set of splits.</p>
+  </section>
+  <section aria-labelledby="decision">
+    <h2 id="decision">Why blend ranks?</h2>
+    <p>We chose a blend of bagged XGBoost and spline logistic regression. The trees could capture interactions between predictors, and the splines let continuous predictors have nonlinear effects. We fit each pipeline’s preprocessing within its training folds and combined percentile ranks so the two scoring scales could be compared directly.</p>
+  </section>
+</div>
+
+<section class="case-limitations" aria-labelledby="limits">
+  <h2 id="limits" tabindex="-1">What a campaign would still need to test</h2>
+  <p>We evaluated ranking quality on one coursework dataset. A marketing team would need to validate the ranking on later campaigns and test whether using it improves a decision tied to conversion or spending.</p>
+</section>

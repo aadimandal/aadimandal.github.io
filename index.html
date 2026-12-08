@@ -40,7 +40,14 @@ description: "Aaditya Mandal brings quantitative economics and hands-on operatio
             <h3 id="{{ project.slug }}-title">{{ project.title | escape }}</h3>
             <p class="project-question">{{ project.question }}</p>
             <p class="project-contribution">{{ project.contribution }}</p>
+            {% if project.demo %}
+            <div class="actions">
+              <a class="button button--primary" href="{{ project.demo }}">{{ project.demo_label | escape }}</a>
+              <a class="button" href="{{ project.url | relative_url }}">Read case study<span class="sr-only"> for {{ project.title | escape }}</span></a>
+            </div>
+            {% else %}
             <a class="button project-row__link" href="{{ project.url | relative_url }}">Read case study<span class="sr-only"> for {{ project.title | escape }}</span></a>
+            {% endif %}
           </div>
           <div class="project-row__media">
             {% include project-visual.html project=project %}

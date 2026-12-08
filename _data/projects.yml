@@ -1,3 +1,71 @@
+- slug: workforce-ai
+  title: Workforce AI — Workforce Decision Intelligence
+  area: Applied AI & decision science
+  short_area: Workforce AI
+  question: How should an organization plan its workforce when demand and availability can change?
+  contribution: I extended shared forecasting and staffing engines with a prototype that lets planners review operating rules and test what would happen if those rules or staffing needs changed.
+  url: /projects/workforce-ai/
+  visual_caption: Planners review the inputs and rules before comparing coverage and cost in fictional scenarios.
+  workflow_title: Workforce planning workflow
+  workflow_alt: Record operating constraints and demand assumptions, review the configuration for approval, then compare staffing plans under alternate scenarios.
+  workflow:
+    - name: Define rules
+      detail: Capture demand assumptions, role requirements, and staffing constraints in structured inputs.
+    - name: Approve inputs
+      detail: Check units, review the configuration, and confirm it before running the engines.
+    - name: Compare plans
+      detail: Examine coverage, paid hours, and changes to the current plan across scenarios.
+- slug: workforce-planning
+  title: Workforce Planning & Demand Optimization
+  area: Purdue Industry Practicum
+  short_area: Staffing
+  question: How can a service business staff for fluctuating bookings while balancing labor cost and service coverage?
+  contribution: I profiled historical data and compared staffing alternatives in a team consulting engagement through Purdue’s Daniels School of Business.
+  url: /projects/workforce-planning/
+  visual_caption: An anonymized workflow showing where a demand estimate becomes a staffing recommendation.
+  workflow_title: Demand-to-staffing workflow
+  workflow_alt: Forecast booking demand, translate it into staffing requirements, then compare feasible anonymous shift patterns for manager review.
+  workflow:
+    - name: Forecast demand
+      detail: Estimate workload and its upper range for each planning interval.
+    - name: Size coverage
+      detail: Translate workload into staffing requirements using operating rules.
+    - name: Compare shifts
+      detail: Evaluate feasible shift patterns by service coverage and modeled labor cost.
+- slug: the-last-minute
+  title: The Last Minute — One Minute. A Different Game.
+  area: Sports analytics & data storytelling
+  short_area: Last Minute
+  question: How does scoring change in the last minute of a close women’s college basketball game?
+  contribution: I investigated scoring as the clock reached 1:00 and designed an interactive way to see how much of the change came from made free throws.
+  url: /projects/the-last-minute/
+  demo: https://aadimandal.github.io/the-last-minute/
+  demo_label: Explore the live visualization
+  repository: https://github.com/aadimandal/the-last-minute
+  preview: /assets/img/the-last-minute-scoring-clock.png
+  preview_alt: The Scoring Clock compares each minute’s share of game-clock time with its share of points, highlighting 35.1% of scoring in the final minute.
+  preview_width: 1440
+  preview_height: 1043
+  visual_caption: The final minute accounted for 35.1% of final-five-minute scoring across 2,627 close regulation games.
+- slug: data4good
+  title: Data4Good — Competitive Machine Learning
+  area: Applied machine learning
+  short_area: Data4Good
+  question: How well can a model predict the recorded priority of a call for service, including the priorities it sees least often?
+  contribution: I worked on predictive modeling experiments for the 2026 Data4Good competition, comparing models on later periods and checking recall by priority.
+  url: /projects/data4good/
+  reference: https://www.datacamp.com/event/data4goodcompetition
+  reference_label: Competition overview
+  visual_caption: The evaluation gives each priority equal weight so common categories cannot carry the score on their own.
+  workflow_title: Call priority model evaluation
+  workflow_alt: Set aside later calls for evaluation, score recall by recorded priority, and inspect errors on rare classes.
+  workflow:
+    - name: Split by time
+      detail: Develop models on earlier calls and evaluate them against later calls.
+    - name: Compare recall
+      detail: Give each priority equal weight when comparing model performance.
+    - name: Review errors
+      detail: Check where the model misses less frequent priorities and where performance shifts over time.
 - slug: customer-retention
   title: Customer Revenue Recovery & Retention ROI Engine
   area: Retention strategy
@@ -29,6 +97,23 @@
   repository: https://github.com/aadimandall/credit-risk-customer-profitability-analytics
   image: /assets/img/credit-risk-dashboard.png
   image_alt: "Tableau dashboard showing default rates by risk decile, cumulative default and loss capture, a credit policy frontier, and expected loss by risk decile and strategy."
+- slug: advertising-click-through
+  title: Advertising Click-Through Prediction
+  area: Marketing analytics
+  short_area: Advertising
+  question: Which ad impressions are most likely to produce a click when clicks are rare?
+  contribution: I developed and checked model comparisons for our Purdue Data Mining team, then reproduced the blend we chose for the final submission.
+  url: /projects/advertising-click-through/
+  visual_caption: The team compared rankings by how well they separated clicked impressions from unclicked ones.
+  workflow_title: Click prediction workflow
+  workflow_alt: Prepare ad impression data within each validation fold, compare models with ROC-AUC, and combine the model rankings for submission.
+  workflow:
+    - name: Prepare inputs
+      detail: Fit preprocessing within each training fold and handle missing or unseen values.
+    - name: Check rankings
+      detail: Use stratified validation and ROC-AUC to compare how well models rank impressions.
+    - name: Blend scores
+      detail: Combine rankings from boosted trees and spline logistic regression.
 - slug: operations
   title: Operations KPI & Service-Flow Analytics
   area: Campus operations
