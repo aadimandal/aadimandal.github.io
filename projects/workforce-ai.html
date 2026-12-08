@@ -4,13 +4,15 @@ title: Workforce AI — Workforce Decision Intelligence
 project: workforce-ai
 permalink: /projects/workforce-ai/
 description: "A local workforce planning prototype that forecasts demand, compares staffing options, and keeps operating decisions under human review."
-lede: "How can managers plan for uncertain demand, then adapt when a schedule they’ve already agreed to needs to change?"
+lede: "A workforce decision workspace that turns approved operating rules into forecasts, staffing plans, and schedule repairs a manager can compare before committing."
 metrics_label: Validation
 metrics:
-  - value: "3"
-    label: Fictional scenarios checked with separate calculations
   - value: "1,702"
     label: Python tests passed in the local prototype regression suite
+  - value: "22"
+    label: JavaScript unit tests passed
+  - value: "3"
+    label: Fictional scenarios reconciled with separate calculations
 ---
 <div class="case-grid">
   <section aria-labelledby="problem">
@@ -19,7 +21,7 @@ metrics:
   </section>
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
-    <p>I extended a shared team foundation with a React and FastAPI onboarding workflow. I built the checklist that translates operating rules into model inputs, checks their units and scope, and records what the manager approves. The workflow calls the shared Python engines and keeps the selected assumptions with each result.</p>
+    <p>I engineered the React and FastAPI review workflow that compiles operating rules into typed inputs for shared Python forecasting and staffing engines. I added validation for units and scope, approval before a run, and a record of the assumptions behind each result. I developed budget-constrained repair so a manager can compare costs, coverage, and the impact of revisions on existing commitments.</p>
   </section>
 </div>
 
@@ -32,13 +34,15 @@ metrics:
 <div class="case-grid case-analysis" id="method" tabindex="-1">
   <section aria-labelledby="evidence">
     <h2 id="evidence">Checking what the plan actually covers</h2>
-    <p>I ran fictional scenarios with demand histories, operating calendars, and role requirements. Separate calculations checked the forecast time slots, role coverage, paid hours, and modeled wages. I also checked what a revision would affect. Changing a wage can preserve the forecast evidence while requiring a new staffing calculation.</p>
+    <p>I reconciled three fictional scenarios against separate calculations for time slots, required roles, paid hours, and modeled wages. I checked which results had to be recomputed when inputs changed. Revising a wage, for example, keeps the forecast intact and triggers a new staffing calculation.</p>
   </section>
   <section aria-labelledby="decision">
     <h2 id="decision">What changes when someone is absent?</h2>
-    <p>The scheduling workflow uses reviewed availability and role eligibility to assign named staff. In a fictional absence scenario, the manager can see what the repair preserves, which shifts would change, and how wages and cancellation pay affect the cost. Protected commitments stay in place unless the manager explicitly releases them.</p>
+    <p>The scheduling workflow uses approved availability and role eligibility to assign staff. In the fictional repair comparison below, the least-cost option modeled $321.25 in wages. Spending $336.25 reduced assignment edits from four to two and affected two employees instead of three. Both options covered every required interval, retained the protected commitment, and included the same $11.25 in cancellation pay.</p>
   </section>
 </div>
+
+{% include project-gallery.html %}
 
 <section class="case-limitations" aria-labelledby="limits">
   <h2 id="limits" tabindex="-1">Where the prototype stands</h2>

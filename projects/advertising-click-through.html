@@ -4,7 +4,7 @@ title: Advertising Click-Through Prediction
 project: advertising-click-through
 permalink: /projects/advertising-click-through/
 description: "A Purdue QM 571 team project on ranking ad impressions by click likelihood using stratified validation and a model ensemble."
-lede: "When clicks are rare, how can a marketing team tell whether a model puts the strongest opportunities near the top?"
+lede: "A rank-blended model for identifying likely ad clicks, developed on 60,000 training impressions with a 1.35% observed click rate and submitted for 20,000 held-out impressions."
 metrics_label: Dataset
 metrics:
   - value: "60,000"
@@ -22,7 +22,7 @@ metrics:
   </section>
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
-    <p>I built the final blended model, compared candidates on stratified validation splits, and prepared the notebook that reproduced our selected submission. We used the comparison to choose which model to submit as a team.</p>
+    <p>I trained the bagged XGBoost and spline logistic regression models, combined their percentile ranks, and tested the blend on two sets of stratified folds. I rebuilt the final submission pipeline and matched the archived predictions to numerical precision. Our team selected the submission using the validation comparison.</p>
   </section>
 </div>
 

@@ -1,0 +1,9 @@
+{% assign gallery_project = site.data.projects | where: 'slug', page.project | first %}
+{% if gallery_project.gallery %}
+<section aria-labelledby="screenshots">
+  <h2 id="screenshots" tabindex="-1">Screens from the prototype</h2>
+  {% for screenshot in gallery_project.gallery %}
+  {% include case-image.html image=screenshot.image alt=screenshot.alt width=screenshot.width height=screenshot.height caption=screenshot.caption %}
+  {% endfor %}
+</section>
+{% endif %}

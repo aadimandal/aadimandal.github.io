@@ -4,13 +4,15 @@ title: Workforce Planning & Demand Optimization
 project: workforce-planning
 permalink: /projects/workforce-planning/
 description: "A Purdue graduate industry practicum that used historical demand and optimization to compare staffing coverage and modeled labor costs."
-lede: "How can a service business staff for busy booking periods while managing labor costs and operating constraints?"
+lede: "Our Purdue consulting team built a desktop planning application that converts booking forecasts into shift alternatives a service business can compare on coverage and modeled labor cost."
 metrics_label: Planning scope
 metrics:
   - value: "4 weeks"
     label: Rolling staffing outlook
   - value: "30 min"
     label: Planning interval for demand and staffing requirements
+  - value: "6"
+    label: Staffing options evaluated in the fictional run
 ---
 <div class="case-grid">
   <section aria-labelledby="problem">
@@ -19,7 +21,7 @@ metrics:
   </section>
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
-    <p>I profiled the historical data, compared staffing alternatives, and explained the trade-offs behind our recommendations. I focused on how each option changed expected staffing coverage and modeled wages, which helped frame the choice of a plan to evaluate in a pilot.</p>
+    <p>I designed the integration contracts and data catalog for booking, staffing, membership, and finance records. I profiled the data, specified refinements to the planning interface, and compared how staffing choices changed expected coverage and modeled wages. Our team integrated SQL data preparation, quantile forecasts, and mixed-integer optimization in the Python desktop application.</p>
   </section>
 </div>
 
@@ -33,12 +35,16 @@ metrics:
   <section aria-labelledby="evidence">
     <h2 id="evidence">Testing demand and coverage separately</h2>
     <p>We used histogram gradient boosting to forecast booking workload by half-hour at several upper quantiles, giving managers a choice of how much protection to plan for. In the historical replay, we fit the model on records preceding each planning date and compared its forecasts with the workload recorded afterward. We measured how often workload stayed at or below the forecast and how often proposed staffing could cover it among intervals within facility capacity.</p>
+    <p>All 175 staged workflow checks passed across seven synthetic facilities. That test covered the planning payload and synthetic fixtures, separate from validation of the native desktop interface.</p>
   </section>
   <section aria-labelledby="decision">
     <h2 id="decision">Comparing shifts and modeled wages</h2>
     <p>We converted forecasts to staffing requirements and used mixed-integer optimization to select shift patterns under operating and paid-hour constraints. Our Python desktop prototype let managers compare coverage and wage estimates, export the alternatives to Excel, and refresh the four-week plan with updated booking history while preserving agreed staffing. Managers would assign employees separately.</p>
+    <p>In the fictional run, the balanced Q90 plan used 666 paid trainer-hours and $14,652 in estimated wages, with zero uncovered hours against its forecast staffing requirement. The application generated six options and exported the weekly headcount grid to Excel. The weekly screenshot shows a different option using the Q80 forecast.</p>
   </section>
 </div>
+
+{% include project-gallery.html %}
 
 <section class="case-limitations" aria-labelledby="limits">
   <h2 id="limits" tabindex="-1">What an operating pilot would need to establish</h2>

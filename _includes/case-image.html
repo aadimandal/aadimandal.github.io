@@ -1,0 +1,10 @@
+<figure{% if include.id %} id="{{ include.id }}" tabindex="-1"{% endif %} class="case-figure figure-image">
+  <a href="{{ include.image | relative_url }}" aria-label="View full-size image. {{ include.alt | escape }}">
+    <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption>
+    {{ include.caption | escape }}
+    {% if include.source %}<a href="{{ include.source }}">{{ include.source_label | escape }}</a>.{% endif %}
+    {% if include.license %}<a href="{{ include.license }}">{{ include.license_label | escape }}</a>.{% endif %}
+  </figcaption>
+</figure>

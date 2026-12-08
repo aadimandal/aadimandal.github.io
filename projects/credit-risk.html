@@ -4,7 +4,7 @@ title: Credit Risk & Customer Profitability Analytics
 project: credit-risk
 permalink: /projects/credit-risk/
 description: "A historical credit portfolio analysis on how to prioritize account review and compare policy tradeoffs."
-lede: "When a risk team can review only part of a portfolio, which accounts should get its attention first?"
+lede: "A credit-risk pipeline that ranks 30,000 anonymized accounts and tests how review capacity and approval rules change default capture and modeled profitability."
 image: /assets/img/credit-risk-dashboard.png
 image_alt: "Tableau dashboard for credit risk and customer profitability."
 metrics:
@@ -16,17 +16,6 @@ metrics:
   - value: "3.15×"
     label: Default lift in the highest-risk holdout decile
 ---
-<div class="case-grid">
-  <section aria-labelledby="problem">
-    <h2 id="problem" tabindex="-1">The business question</h2>
-    <p>A risk team needs to know how many accounts that later defaulted would have surfaced at each level of review capacity. Policy teams face a related question. Tightening a rule changes the number of accounts approved and the risks the portfolio retains. I used the same portfolio to examine both decisions.</p>
-  </section>
-  <section aria-labelledby="role">
-    <h2 id="role">My contribution</h2>
-    <p>I built the SQL analysis in DuckDB and the Python modeling pipeline. I profiled exposure, expected-loss proxies, and profitability proxies, then compared logistic regression, random forest, and histogram gradient boosting on a stratified holdout. I used Tableau to show the review and approval tradeoffs. <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">UCI dataset</a>.</p>
-  </section>
-</div>
-
 {% assign credit = site.data.projects | where: 'slug', page.project | first %}
 <figure id="dashboard" class="case-figure" tabindex="-1">
   <div class="figure-image">
@@ -54,6 +43,17 @@ metrics:
     <img src="{{ credit.image | relative_url }}" alt="{{ credit.image_alt | escape }}" width="2402" height="1824" loading="lazy">
   </section>
 </dialog>
+
+<div class="case-grid">
+  <section aria-labelledby="problem">
+    <h2 id="problem" tabindex="-1">The business question</h2>
+    <p>A risk team needs to know how many accounts that later defaulted would have surfaced at each level of review capacity. Policy teams face a related question. Tightening a rule changes the number of accounts approved and the risks the portfolio retains. I used the same portfolio to examine both decisions.</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <p>I built the DuckDB feature pipeline and Python model comparison, then translated default probabilities into expected-loss and risk-adjusted profit proxies. I evaluated logistic regression, random forest, and histogram gradient boosting on the same 6,000-account stratified holdout and built a Tableau dashboard to compare review queues and approval policies. <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">UCI dataset</a>.</p>
+  </section>
+</div>
 
 <div class="case-grid case-analysis" id="method" tabindex="-1">
   <section aria-labelledby="evidence">

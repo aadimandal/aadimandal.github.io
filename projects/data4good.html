@@ -4,7 +4,13 @@ title: Data4Good — Competitive Machine Learning
 project: data4good
 permalink: /projects/data4good/
 description: "A 2026 Data4Good team project on call-priority classification, rare-class recall, and testing models across time."
-lede: "How can we tell whether a model will recognize infrequent call priorities when it encounters a later stream of calls?"
+lede: "A seven-class dispatch prediction study that tests whether models still recognize rare priorities when the mix of calls changes over time."
+metrics_label: Evaluation scope
+metrics:
+  - value: "7"
+    label: Recorded dispatch priorities
+  - value: "4"
+    label: Later quarters in the validation benchmark
 ---
 <div class="case-grid">
   <section aria-labelledby="problem">
@@ -13,7 +19,7 @@ lede: "How can we tell whether a model will recognize infrequent call priorities
   </section>
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
-    <p>I worked on predictive modeling and validation. I compared candidates on later periods, reviewed errors by priority, and checked whether changes that helped in one window held up in others. The competition was ongoing as of December 2026.</p>
+    <p>I built and benchmarked classifiers and ensemble candidates at fixed historical cutoffs. I checked whether changes in recall for infrequent priorities persisted across later quarters and logged the comparisons so our team could reproduce the evidence behind model selection.</p>
   </section>
 </div>
 
@@ -36,5 +42,5 @@ lede: "How can we tell whether a model will recognize infrequent call priorities
 
 <section class="case-limitations" aria-labelledby="limits">
   <h2 id="limits" tabindex="-1">What the historical labels can tell us</h2>
-  <p>The labels reflect priorities assigned in the past. Any operational use would require checking performance on new calls, confirming which details are available at intake, and evaluating how predictions could support dispatcher judgment.</p>
+  <p>The labels reflect priorities assigned in the past. Any operational use would require checking performance on new calls, confirming which details are available at intake, and evaluating how predictions could support dispatcher judgment. The competition was ongoing as of December 2026. The chart uses a later, public city-data snapshot to illustrate the imbalance.</p>
 </section>

@@ -4,7 +4,7 @@ title: The Last Minute — One Minute. A Different Game.
 project: the-last-minute
 permalink: /projects/the-last-minute/
 description: "An interactive investigation of final-minute scoring and free throws across 2,627 close NCAA women’s basketball games that ended in regulation."
-lede: "How does scoring change when a close women’s college basketball game reaches 1:00?"
+lede: "A visual analysis of 2,627 close women’s college basketball games that measures how scoring changes at 1:00 and how much of the increase comes from made free throws."
 image: /assets/img/the-last-minute-scoring-clock.png
 image_alt: "The Scoring Clock compares game-clock time with scoring, showing 35.1% of the final five minutes’ points in the last minute."
 metrics:
@@ -22,15 +22,9 @@ metrics:
   </section>
   <section aria-labelledby="role">
     <h2 id="role" tabindex="-1">My contribution</h2>
-    <p>I framed the research question, proposed the Scoring Clock, and directed design revisions. I used AI assistance to analyze and cross-check the data and to build and test the interactive story. I prepared the project for Purdue’s <a href="https://www.purdue.edu/idata/lovedata/">Boiler Up, Hammer Data Challenge</a>.</p>
+    <p>I framed the research question and designed the Scoring Clock so readers can compare equal minutes of game time with unequal shares of scoring. I directed the analysis, cross-checks, and interactive build with AI assistance, then prepared the visualization for Purdue’s <a href="https://www.purdue.edu/idata/lovedata/">Boiler Up, Hammer Data Challenge</a>.</p>
   </section>
 </div>
-
-{% assign study = site.data.projects | where: 'slug', page.project | first %}
-<figure id="preview" class="case-figure figure-image" tabindex="-1">
-  <img src="{{ study.preview | relative_url }}" alt="{{ study.preview_alt | escape }}" width="{{ study.preview_width }}" height="{{ study.preview_height }}" loading="lazy" decoding="async">
-  <figcaption>The Scoring Clock lines up five equal slices of game time with the points scored in each. Stripes identify made free throws. The live version lets readers inspect each minute.</figcaption>
-</figure>
 
 <div class="case-grid case-analysis" id="method" tabindex="-1">
   <section aria-labelledby="evidence">

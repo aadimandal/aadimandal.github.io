@@ -2,10 +2,45 @@
   title: Workforce AI — Workforce Decision Intelligence
   area: Applied AI & decision science
   short_area: Workforce AI
-  question: How should an organization plan its workforce when demand and availability can change?
-  contribution: I extended shared forecasting and staffing engines with a prototype that lets planners review operating rules and test what would happen if those rules or staffing needs changed.
+  question: How can a manager turn changing demand and operating rules into a staffing plan they can approve?
+  contribution: I built the React and FastAPI review workflow that turns operating rules into approved inputs for shared Python forecasting and staffing engines. I also developed budget-constrained schedule repair.
   url: /projects/workforce-ai/
-  visual_caption: Planners review the inputs and rules before comparing coverage and cost in fictional scenarios.
+  highlights:
+    - { value: "1,702", label: Local Python tests passed }
+    - { value: "22", label: JavaScript unit tests passed }
+    - { value: "3", label: Fictional scenarios reconciled }
+  preview: /assets/img/workforce-ai-schedule.webp
+  preview_label: Product screenshot
+  preview_alt: Workforce AI employee roster showing an approved fictional weekly schedule, modeled wage totals, zero uncovered worker-intervals, and a protected shift.
+  preview_width: 1620
+  preview_height: 1080
+  visual_caption: The actual Workforce AI roster after approving a repair in a fictional studio. The plan covers every required interval and retains an unrelated protected shift.
+  gallery:
+    - image: /assets/img/workforce-ai-workspace.webp
+      alt: Workforce AI Decision Studio with options to forecast demand, build a staffing plan, and explore a scenario.
+      width: 1620
+      height: 1080
+      caption: The Decision Studio opens on a fictional workspace and offers separate actions for forecasting, staffing, and scenario analysis.
+    - image: /assets/img/workforce-ai-plan.webp
+      alt: Saved fictional studio plan showing $315 in estimated labor costs, zero uncovered worker-intervals, weekday and time median forecast, and Excel schedule export.
+      width: 1620
+      height: 1080
+      caption: A completed fictional role-coverage plan reports estimated wages and uncovered intervals alongside the assumptions and workbook export.
+    - image: /assets/img/workforce-ai-model-review.webp
+      alt: Workforce AI operating-model review with approved fictional planning inputs and a completed role-capacity calculation.
+      width: 1620
+      height: 1352
+      caption: The operating-model workflow links approved fictional inputs to the resulting staffing calculation.
+    - image: /assets/img/workforce-ai-absence-review.webp
+      alt: Workforce AI absence review showing current and proposed availability for the fictional roster.
+      width: 1620
+      height: 1080
+      caption: The absence review exposes the change in fictional availability before a manager approves a replacement roster.
+    - image: /assets/img/workforce-ai-comparison.webp
+      alt: Repair comparison showing full coverage at $321.25 with four assignment edits and at $336.25 with two edits.
+      width: 1900
+      height: 583
+      caption: "Fictional repair comparison: $15 more in modeled wages reduces assignment edits from four to two while keeping full required coverage and the protected shift."
   workflow_title: Workforce planning workflow
   workflow_alt: Record operating constraints and demand assumptions, review the configuration for approval, then compare staffing plans under alternate scenarios.
   workflow:
@@ -19,10 +54,40 @@
   title: Workforce Planning & Demand Optimization
   area: Purdue Industry Practicum
   short_area: Staffing
-  question: How can a service business staff for fluctuating bookings while balancing labor cost and service coverage?
-  contribution: I profiled historical data and compared staffing alternatives in a team consulting engagement through Purdue’s Daniels School of Business.
+  question: How should a service business staff for uneven bookings while protecting coverage and controlling labor cost?
+  contribution: I designed data integration contracts and quantified coverage and wage tradeoffs for our Purdue team’s Python staffing application, which turns booking forecasts into optimized shift alternatives.
   url: /projects/workforce-planning/
-  visual_caption: An anonymized workflow showing where a demand estimate becomes a staffing recommendation.
+  highlights:
+    - { value: "4 weeks", label: Rolling planning horizon }
+    - { value: "30 min", label: Demand and staffing interval }
+    - { value: "6", label: Staffing options in the fictional run }
+  preview: /assets/img/practicum-schedule.webp
+  preview_label: Staffing schedule
+  preview_alt: Industry practicum application showing two or three recommended trainers by half-hour and day for the fictional Lakeside facility, with an Excel export.
+  preview_width: 1610
+  preview_height: 1188
+  visual_caption: Weekly headcount grid from the practicum application using fictional bookings. This Q80 forecast option displays recommended staffing in half-hour blocks.
+  gallery:
+    - image: /assets/img/practicum-schedule-complete.webp
+      alt: Complete fictional Q80 weekly schedule with all seven days and trainer headcounts in 18 half-hour rows from 9 a.m. to 5:30 p.m.
+      width: 1610
+      height: 1490
+      caption: The complete first-week grid for the fictional Q80 option shows every half-hour row across all seven days. This plan was also exported to Excel.
+    - image: /assets/img/practicum-overview.webp
+      alt: Plan summary for the fictional facility showing 666 paid trainer-hours, $14,652 in estimated wages, three peak trainers, and no modeled uncovered hours.
+      width: 1610
+      height: 1188
+      caption: The fictional Q90 plan summary reports estimated wages, paid hours, coverage gaps, and workbook export.
+    - image: /assets/img/practicum-coverage.webp
+      alt: Staffing coverage chart comparing planned headcount, forecast requirement, and a staffing limit in the fictional facility.
+      width: 1610
+      height: 1188
+      caption: The coverage view compares planned staffing with the selected demand forecast and the operating limit, using fictional bookings.
+    - image: /assets/img/practicum-alternatives.webp
+      alt: Six fictional staffing alternatives compared on modeled labor expense, paid hours, peak trainers, and uncovered trainer-hours.
+      width: 1610
+      height: 1188
+      caption: Six alternatives from the fictional run compare wage estimates and coverage without changing the active draft.
   workflow_title: Demand-to-staffing workflow
   workflow_alt: Forecast booking demand, translate it into staffing requirements, then compare feasible anonymous shift patterns for manager review.
   workflow:
@@ -36,9 +101,13 @@
   title: The Last Minute — One Minute. A Different Game.
   area: Sports analytics & data storytelling
   short_area: Last Minute
-  question: How does scoring change in the last minute of a close women’s college basketball game?
-  contribution: I investigated scoring as the clock reached 1:00 and designed an interactive way to see how much of the change came from made free throws.
+  question: When a close women’s college basketball game reaches 1:00, what accounts for the jump in scoring?
+  contribution: I developed the Scoring Clock concept and directed the AI-assisted analysis and interactive build, quantifying how much of the final-minute scoring increase came from made free throws.
   url: /projects/the-last-minute/
+  highlights:
+    - { value: "2,627", label: Close regulation games }
+    - { value: "35.1%", label: Final-five-minute points scored in the last minute }
+    - { value: "82.8%", label: Share of scoring-rate increase from made free throws }
   demo: https://aadimandal.github.io/the-last-minute/
   demo_label: Explore the live visualization
   repository: https://github.com/aadimandal/the-last-minute
@@ -46,17 +115,29 @@
   preview_alt: The Scoring Clock compares each minute’s share of game-clock time with its share of points, highlighting 35.1% of scoring in the final minute.
   preview_width: 1440
   preview_height: 1043
-  visual_caption: The final minute accounted for 35.1% of final-five-minute scoring across 2,627 close regulation games.
+  visual_caption: The Scoring Clock aligns each minute of game time with its share of points. Stripes mark made free throws.
 - slug: data4good
   title: Data4Good — Competitive Machine Learning
   area: Applied machine learning
   short_area: Data4Good
-  question: How well can a model predict the recorded priority of a call for service, including the priorities it sees least often?
-  contribution: I worked on predictive modeling experiments for the 2026 Data4Good competition, comparing models on later periods and checking recall by priority.
+  question: Can a model recognize infrequent dispatch priorities when it encounters calls from a later period?
+  contribution: I built and benchmarked classifiers and ensemble candidates for a seven-class dispatch problem, using time-ordered tests and priority-level recall to check which gains held up on later calls.
   url: /projects/data4good/
+  highlights:
+    - { value: "7", label: Recorded dispatch priorities }
+    - { value: "4", label: Later validation quarters }
   reference: https://www.datacamp.com/event/data4goodcompetition
   reference_label: Competition overview
-  visual_caption: The evaluation gives each priority equal weight so common categories cannot carry the score on their own.
+  preview: /assets/img/data4good-tempe-priority-context.webp
+  preview_label: Priority frequencies
+  preview_alt: Bar chart of seven recorded priorities across 64,779 public City of Tempe calls from January through June 2026. Priority 2 had 39,511 calls and priority 6 had 246.
+  preview_width: 1440
+  preview_height: 1000
+  visual_caption: Public City of Tempe priority frequencies from January through June 2026, after the competition’s evaluation period.
+  preview_source: https://catalog.data.gov/dataset/calls-for-service-nibrs-reporting-period-2022-present
+  preview_source_label: City of Tempe open-data source
+  preview_license: https://creativecommons.org/licenses/by/4.0/
+  preview_license_label: CC BY 4.0
   workflow_title: Call priority model evaluation
   workflow_alt: Set aside later calls for evaluation, score recall by recorded priority, and inspect errors on rare classes.
   workflow:
@@ -70,11 +151,21 @@
   title: Customer Revenue Recovery & Retention ROI Engine
   area: Retention strategy
   short_area: Retention
-  question: Who should receive a paid offer, and what would justify spending more?
-  contribution: I combined churn risk, customer value, and offer cost to build an eligibility screen and propose a controlled test.
+  question: Which customers justify a paid retention offer, and how much should the business commit to testing it?
+  contribution: I built a Python and SQL retention engine that combined churn risk, profit-adjusted lifetime value, and offer cost to screen paid offers, model net value, and size a controlled test.
   url: /projects/customer-retention/
+  highlights:
+    - { value: "970,960", label: Customer records scored }
+    - { value: "71,437", label: Positive-value paid-offer candidates }
+    - { value: "$15.83M", label: Modeled net value after offer cost }
   dashboard: https://public.tableau.com/app/profile/aaditya.mandal/viz/CustomerRevenueRecoveryRetentionROIDashboard/ModelConfidenceGovernanceBoard
   repository: https://github.com/aadimandall/customer-revenue-recovery-retention-ROI-engine-
+  preview: /assets/img/retention-tableau-board.webp
+  preview_label: Tableau dashboard
+  preview_alt: Tableau Model Confidence and Governance Board showing risk-decile capture curves for churn and future churned lifetime value, plus model sensitivity and lifecycle-priority panels.
+  preview_width: 1499
+  preview_height: 746
+  visual_caption: The Tableau governance board shows how churn and projected lifetime value concentrate by risk decile, alongside a stress test without direct cancellation signals.
   workflow_title: Retention offer workflow
   workflow_alt: Combine churn risk and customer value, screen paid offers for positive expected net value, simulate budgets, then design a controlled test.
   workflow:
@@ -90,21 +181,35 @@
   title: Credit Risk & Customer Profitability Analytics
   area: Portfolio risk
   short_area: Credit risk
-  question: Which accounts should a credit team review first when capacity is limited?
-  contribution: I built the risk ranking and simulated how screening policies would change review volume, default capture, and modeled profitability.
+  question: Which accounts should a credit team review first, and what happens to risk and margin as policy tightens?
+  contribution: I built a Python and DuckDB pipeline that ranked default risk, estimated loss and profitability proxies, and simulated how review capacity and approval rules would change the portfolio.
   url: /projects/credit-risk/
+  highlights:
+    - { value: "30,000", label: Anonymized accounts }
+    - { value: "0.779", label: Holdout ROC-AUC }
+    - { value: "3.15×", label: Top-decile default lift on holdout }
   dashboard: https://public.tableau.com/app/profile/aaditya.mandal/viz/PROJECT1_17820986935880/Dashboard1
   repository: https://github.com/aadimandall/credit-risk-customer-profitability-analytics
   image: /assets/img/credit-risk-dashboard.png
   image_alt: "Tableau dashboard showing default rates by risk decile, cumulative default and loss capture, a credit policy frontier, and expected loss by risk decile and strategy."
+  visual_caption: The Tableau dashboard shows full-portfolio policy and loss simulations. The holdout results are measured separately.
 - slug: advertising-click-through
   title: Advertising Click-Through Prediction
   area: Marketing analytics
   short_area: Advertising
-  question: Which ad impressions are most likely to produce a click when clicks are rare?
-  contribution: I developed and checked model comparisons for our Purdue Data Mining team, then reproduced the blend we chose for the final submission.
+  question: How can a marketing team rank ad opportunities when only a small fraction of impressions receive a click?
+  contribution: I built our Purdue team’s final rank blend of bagged XGBoost and spline logistic regression, tested it with stratified ROC-AUC, and reproduced the submitted predictions to numerical precision.
   url: /projects/advertising-click-through/
-  visual_caption: The team compared rankings by how well they separated clicked impressions from unclicked ones.
+  highlights:
+    - { value: "80,000", label: Training and test impressions }
+    - { value: "34", label: Predictors }
+    - { value: "1.35%", label: Observed training click rate }
+  preview: /assets/img/advertising-training-click-rate.webp
+  preview_label: Class imbalance
+  preview_alt: Proportional bar showing 809 clicked and 59,191 unclicked impressions among 60,000 training impressions, an observed click rate of 1.35%.
+  preview_width: 1440
+  preview_height: 800
+  visual_caption: A class-imbalance chart from the final training aggregate. Only 809 of 60,000 impressions received a click.
   workflow_title: Click prediction workflow
   workflow_alt: Prepare ad impression data within each validation fold, compare models with ROC-AUC, and combine the model rankings for submission.
   workflow:
@@ -118,9 +223,19 @@
   title: Operations KPI & Service-Flow Analytics
   area: Campus operations
   short_area: Operations
-  question: How could a recreation team get more games started on time during its busiest hours?
-  contribution: I tracked nightly performance, found recurring coverage and scheduling issues, and supported the team’s adjustments.
+  question: Where should a recreation team change staffing and league schedules to get more games started on time?
+  contribution: I managed student staff across 8–12 weekly leagues and recreation blocks and built Excel and R reports that pinpointed recurring delays and gave the team a basis for changing coverage and schedules.
   url: /projects/operations/
+  highlights:
+    - { value: "15–20", label: Student staff supervised }
+    - { value: "20%", label: Fewer late starts over two quarters }
+    - { value: "95%+", label: On-time game completion }
+  preview: /assets/img/operations-team-outcomes.webp
+  preview_label: Team outcomes
+  preview_alt: Aggregate chart showing a late-start index moving from 100 at baseline to 80 over the reported comparison and a separate on-time completion measure of at least 95%.
+  preview_width: 1440
+  preview_height: 800
+  visual_caption: Portfolio visualization of team outcomes. Late starts are indexed to 100 at baseline. On-time completion is measured separately.
   workflow_title: Recreation operations workflow
   workflow_alt: Log nightly recreation metrics, review weekly KPI reports for late starts and staffing gaps, then use the findings to adjust coverage and schedules.
   workflow:

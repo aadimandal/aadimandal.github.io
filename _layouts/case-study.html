@@ -22,15 +22,17 @@ layout: base
         <p class="case-index__label">On this page</p>
         <ul>
           {% if page.metrics %}<li><a class="button button--compact" href="#results">{{ page.metrics_label | default: 'Results' | escape }}</a></li>{% endif %}
-          <li><a class="button button--compact" href="#problem">Question &amp; role</a></li>
           {% if project.image %}
           <li><a class="button button--compact" href="#dashboard">Dashboard</a></li>
           {% elsif project.preview %}
-          <li><a class="button button--compact" href="#preview">Visualization</a></li>
-          {% else %}
+          <li><a class="button button--compact" href="#preview">{{ project.preview_label | default: 'Visualization' | escape }}</a></li>
+          {% endif %}
+          <li><a class="button button--compact" href="#problem">Question &amp; role</a></li>
+          {% if project.workflow %}
           <li><a class="button button--compact" href="#workflow">Workflow</a></li>
           {% endif %}
           <li><a class="button button--compact" href="#method">Evidence &amp; decision</a></li>
+          {% if project.gallery %}<li><a class="button button--compact" href="#screenshots">Screenshots</a></li>{% endif %}
           <li><a class="button button--compact" href="#limits">Limitations</a></li>
         </ul>
       </nav>
@@ -52,6 +54,9 @@ layout: base
           </div>
           {% endfor %}
         </dl>
+        {% endif %}
+        {% if project.preview %}
+        {% include case-image.html image=project.preview alt=project.preview_alt width=project.preview_width height=project.preview_height caption=project.visual_caption source=project.preview_source source_label=project.preview_source_label license=project.preview_license license_label=project.preview_license_label id='preview' %}
         {% endif %}
         {{ content }}
       </div>

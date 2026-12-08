@@ -281,6 +281,25 @@ img {
 .project-row__link { margin-top: 1.25rem; }
 .project-row__media { min-width: 0; }
 
+.project-highlights {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .55rem;
+  margin-top: .9rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--gold-muted);
+}
+
+.project-highlights > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .18rem; }
+.project-highlights dd {
+  color: var(--gold);
+  font: clamp(1.16rem, 2.2vw, 1.9rem)/1.05 var(--display);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.project-highlights dt { color: var(--subtle); font-size: .75rem; line-height: 1.38; }
+
 .work-visual {
   padding: clamp(1rem, 3vw, 1.75rem);
   border: 1px solid var(--line);
@@ -289,40 +308,9 @@ img {
 
 .work-visual figcaption { margin-top: .85rem; }
 .work-visual figcaption strong { color: var(--ink); }
-.work-visual--credit img {
+.work-visual img {
   width: 100%;
-  aspect-ratio: 2402 / 1824;
   background: var(--deep);
-}
-
-.screening-bars { display: grid; gap: 1.2rem; }
-.screening-bars > div {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: .35rem .7rem;
-  padding-bottom: 1rem;
-}
-
-.screening-bars > div::before, .screening-bars > div::after {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: .35rem;
-  content: "";
-}
-
-.screening-bars > div::before { background: var(--line); }
-.screening-bars > div::after { background: var(--gold-muted); }
-.screening-bars > .screening-bars__eligible::after { width: 7.36%; background: var(--gold); }
-.screening-bars dt { color: var(--subtle); font-size: .93rem; }
-.screening-bars dd {
-  color: var(--gold);
-  font: clamp(1.5rem, 3.5vw, 2.55rem)/1 var(--display);
-  letter-spacing: -.035em;
-  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .project-folder {
@@ -582,6 +570,7 @@ img {
 }
 
 .figure-image img { width: 100%; }
+.figure-image > a[href] { display: block; cursor: zoom-in; }
 .figure-image [data-dashboard-zoom] { display: block; cursor: zoom-in; }
 
 figcaption {
