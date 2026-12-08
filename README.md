@@ -1,21 +1,40 @@
-# Aaditya Mandal · Portfolio
+# Aaditya Mandal · Editorial portfolio
 
-A Jekyll portfolio for strategy, analytics, and decision science.
+The final hybrid is prepared on `feat/final-hybrid-portfolio`. The original editorial and card-stack candidates remain on their own branches.
 
 ## Local preview
 
-Use Ruby 3.3 and Bundler. Run `bundle install`, then `bundle exec jekyll serve --host 127.0.0.1`. Open [the local site](http://127.0.0.1:4000/).
+Use Ruby 3.3 and Bundler 2.5.22 in this worktree.
 
-## Frontend
+```sh
+bundle install
+bundle exec jekyll serve --host 127.0.0.1 --port 4206
+```
 
-Jekyll renders the pages, case visuals, experience timeline, and project resource folders. The folders use native HTML disclosure controls. TypeScript enhances section indexes, dashboard zoom, and motion. The Liquid Metal shader loads on pointer or keyboard interaction when motion is allowed. The links, figures, and final metric values are available without JavaScript.
+Open [the hybrid preview](http://127.0.0.1:4206/).
 
-After editing TypeScript, run `npm ci` and `npm run build:ui`. The build includes the type check and regenerates the entry script and the separate shader module under `assets/js/`. Commit the output and its accompanying legal notice with the source.
+## Maintaining the portfolio
 
-## GitHub Pages
+Jekyll renders all eight project rows, featured evidence and case study links from `_data/projects.yml`. The homepage uses responsive WebP renditions of the original images in `assets/img/previews/`. Each thumbnail links to its original file. Project pages retain the full-resolution visuals and the Credit Risk dashboard zoom.
 
-The site uses Jekyll at the root of the existing GitHub Pages user repository. Its publishing source is **Deploy from a branch**, **main**, **/(root)**. The branch build serves the prebuilt frontend directly at [aadimandal.github.io](https://aadimandal.github.io/). [GitHub Pages source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Shared theme tokens follow the system color scheme unless a visitor selects a theme. The pre-style bootstrap applies a saved preference, and the local script updates the toggle and browser toolbar. Links, verified metric values, images and the résumé remain available without JavaScript.
 
-## Design and template credits
+After editing TypeScript, run `npm ci` and `npm run build:ui`, then commit the updated browser bundle.
 
-This portfolio adapts Dean Attali’s [Beautiful Jekyll](https://github.com/daattali/beautiful-jekyll) under its [MIT license](LICENSE). Its action controls use the Liquid Metal Button shader and its project resources use an adaptation of Glassmorphism Folder Cards. Case studies adapt Table of Contents, Zoomable Image, Animated Beam, and Number Ticker. About uses the Experience Timeline pattern. The hero draws on Crimson Reach’s portrait lighting, Brindle informed the desktop work index, and the Electric Scooter template informed the scroll transition. The frontend uses Mona Sans under its [SIL Open Font License](assets/fonts/OFL-mona-sans.txt). [Third-party notices and earlier design credits](THIRD-PARTY-NOTICES.md)
+## Production release after approval
+
+The existing GitHub Pages deployment source is `main` at the repository root. From the original checkout on a clean `main`:
+
+```sh
+git fetch origin
+git switch main
+git merge --ff-only origin/main
+git merge --ff-only feat/final-hybrid-portfolio
+git push origin main
+```
+
+If the feature branch cannot fast-forward, integrate the updated `main` in the hybrid worktree and repeat the production checks before publishing. Wait for the Pages workflow, then check the homepage and all eight projects in both themes, the résumé, About and contact. Verify the separate NCAA visualization at its current URL.
+
+## Credits
+
+The editorial portfolio adapts Dean Attali’s [Beautiful Jekyll](https://github.com/daattali/beautiful-jekyll). It uses Mona Sans under the SIL Open Font License. The compact proof overview and persistent access draw on the separate Pocket Portfolio experiment credited to Kedhareswer Naidu. [Third-party notices](THIRD-PARTY-NOTICES.md)

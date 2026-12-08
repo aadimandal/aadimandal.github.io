@@ -1,0 +1,55 @@
+/* The same editorial surfaces and accents in each appearance. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --paper: light-dark(#faf6ee, #111c25);
+    --panel: light-dark(#fffdf8, #172630);
+    --deep: light-dark(#f0e9dd, #0c171f);
+    --ink: light-dark(#22292b, #f5f0e7);
+    --subtle: light-dark(#465157, #bdcbd0);
+    --gold: light-dark(#74501c, #ead3a5);
+    --gold-muted: light-dark(#967346, #b89a64);
+    --line: light-dark(#cbbfae, #40545e);
+    --focus: light-dark(#805912, #ffd68f);
+    --image-backdrop: light-dark(#302c28b8, #050a0ee0);
+  }
+}
+
+.dashboard-dialog::backdrop { background: var(--image-backdrop, #050a0ee0); }
+
+.theme-toggle {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--gold-muted);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 650 .83rem/1 var(--body);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--deep); }
+.theme-toggle__icon { font-size: 1.15rem; }
+.theme-toggle__icon::before { content: '☀'; }
+.theme-toggle[aria-pressed="true"] .theme-toggle__icon::before { content: '☾'; }
+
+@media (max-width: 42rem) {
+  .theme-toggle { padding-inline: .4rem; }
+  .theme-toggle__label { display: none; }
+}
+
+@media (forced-colors: active) {
+  .theme-toggle { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+}

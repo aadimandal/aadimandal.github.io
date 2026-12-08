@@ -1,15 +1,34 @@
 {% assign visual_project = include.project %}
+{% assign original_image = visual_project.image | default: visual_project.preview %}
+{% if original_image %}
+{% assign original_alt = visual_project.image_alt | default: visual_project.preview_alt %}
+{% assign original_width = visual_project.preview_width | default: 2402 %}
+{% assign original_height = visual_project.preview_height | default: 1824 %}
+{% assign preview_path = '/assets/img/previews/' | append: visual_project.slug %}
+{% assign preview_image = original_image %}
+{% assign preview_width = original_width %}
+{% assign preview_height = original_height %}
+{% case visual_project.slug %}
+  {% when 'workforce-ai' %}
+    {% assign preview_width = 1200 %}
+    {% assign preview_height = 782 %}
+    {% assign preview_image = preview_path | append: '-1200.webp' %}
+  {% when 'the-last-minute' %}
+    {% assign preview_width = 1200 %}
+    {% assign preview_height = 557 %}
+    {% assign preview_image = preview_path | append: '-1200.webp' %}
+{% endcase %}
 <figure class="work-visual">
-  {% if visual_project.image %}
-  <img src="{{ visual_project.image | relative_url }}" alt="{{ visual_project.image_alt | escape }}" width="2402" height="1824" loading="lazy" decoding="async">
-  {% elsif visual_project.preview %}
-  <img src="{{ visual_project.preview | relative_url }}" alt="{{ visual_project.preview_alt | escape }}" width="{{ visual_project.preview_width }}" height="{{ visual_project.preview_height }}" loading="lazy" decoding="async">
-  {% else %}
-  {% include workflow.html project=visual_project compact=true %}
-  {% endif %}
+  <a href="{{ original_image | relative_url }}" aria-label="View full-size image for {{ visual_project.title | escape }}">
+    <img src="{{ preview_image | relative_url }}"
+      srcset="{{ preview_path | append: '-480.webp' | relative_url }} 480w, {{ preview_path | append: '-800.webp' | relative_url }} 800w, {{ preview_image | relative_url }} {{ preview_width }}w"
+      sizes="(max-width: 42rem) calc(100vw - 2.5rem), (max-width: 67rem) 46vw, (max-width: 82rem) 39vw, 34rem"
+      alt="{{ original_alt | escape }}" width="{{ preview_width }}" height="{{ preview_height }}" loading="lazy" decoding="async">
+  </a>
   <figcaption>
     {{ visual_project.visual_caption | escape }}
     {% if visual_project.preview_source %}<a href="{{ visual_project.preview_source }}">{{ visual_project.preview_source_label | escape }}</a>.{% endif %}
     {% if visual_project.preview_license %}<a href="{{ visual_project.preview_license }}">{{ visual_project.preview_license_label | escape }}</a>.{% endif %}
   </figcaption>
 </figure>
+{% endif %}

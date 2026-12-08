@@ -5,41 +5,49 @@ description: "Aaditya Mandal brings quantitative economics and hands-on operatio
 ---
 <main id="main" class="shell" tabindex="-1">
   <section class="hero" aria-labelledby="home-title">
-    <div class="hero__copy">
+    <div class="hero__identity">
       <p class="hero__name">Aaditya Mandal</p>
+      <p class="hero__program">Purdue MSBAIM <span>Expected August 2027</span></p>
+    </div>
+    <figure class="hero__portrait">
+      <img src="{{ site.image | relative_url }}"
+        srcset="{{ '/assets/img/previews/portrait-240.webp' | relative_url }} 240w, {{ '/assets/img/previews/portrait-560.webp' | relative_url }} 560w, {{ site.image | relative_url }} 900w"
+        sizes="(max-width: 42rem) 6rem, (max-width: 67rem) 27vw, 19rem"
+        alt="Aaditya Mandal in a navy suit" width="900" height="1125" fetchpriority="high">
+    </figure>
+    <div class="hero__copy">
       <h1 id="home-title">I start with the decision someone has to make.</h1>
       <p class="lede">I’m a Purdue MSBAIM candidate with training in quantitative economics and experience leading campus operations. I build models, test assumptions, and weigh the tradeoffs a team will face when it acts.</p>
       <div class="actions">
         <a class="button button--primary" href="#projects">Explore my work</a>
-        <a class="button" href="{{ '/resume/' | relative_url }}">Résumé</a>
-        <a class="button" href="{{ site.linkedin }}">LinkedIn</a>
+        <a class="hero__about" href="{{ '/about/' | relative_url }}">About me</a>
       </div>
-      <nav class="hero__proof" aria-label="Featured project evidence">
-        {% assign featured_projects = site.data.projects | slice: 0, 2 %}
-        {% for project in featured_projects %}
-        {% assign lead_metric = project.highlights | first %}
-        <a href="#{{ project.slug }}">
-          <strong>{% if forloop.first %}{{ project.short_area | escape }}{% else %}{{ project.area | escape }}{% endif %}</strong>
-          <span>{{ lead_metric.value | escape }} · {{ lead_metric.label | escape }}</span>
-        </a>
-        {% endfor %}
-      </nav>
     </div>
-    <figure class="hero__portrait">
-      <img src="{{ site.image | relative_url }}" alt="Aaditya Mandal in a navy suit" width="900" height="1125" fetchpriority="high">
-      <figcaption>Purdue MSBAIM <span>Expected August 2027</span></figcaption>
-    </figure>
   </section>
 
   <section class="selected-work" id="projects" aria-labelledby="projects-title" tabindex="-1">
     <div class="section-heading">
       <h2 id="projects-title">Selected work</h2>
     </div>
+    <nav class="work-preview" aria-label="Featured project evidence">
+      <ul>
+        {% assign featured_projects = site.data.projects | slice: 0, 4 %}
+        {% for project in featured_projects %}
+        {% assign lead_metric = project.highlights | first %}
+        <li>
+          <a href="#{{ project.slug }}">
+            <strong class="work-preview__name">{% if project.slug == 'workforce-planning' %}Purdue Industry Practicum{% elsif project.slug == 'the-last-minute' %}The Last Minute{% else %}{{ project.short_area | escape }}{% endif %}</strong>
+            <span class="work-preview__fact"><strong>{{ lead_metric.value | escape }}</strong> {{ lead_metric.label | escape }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
     <div class="work-layout">
       <nav class="work-index" aria-label="Jump to a project" data-work-index>
         <ul>
           {% for project in site.data.projects %}
-          <li><a class="button button--compact" href="#{{ project.slug }}">{{ project.short_area }}</a></li>
+          <li><a class="button button--compact" href="#{{ project.slug }}">{{ project.short_area | escape }}</a></li>
           {% endfor %}
         </ul>
       </nav>
@@ -47,10 +55,10 @@ description: "Aaditya Mandal brings quantitative economics and hands-on operatio
         {% for project in site.data.projects %}
         <article id="{{ project.slug }}" class="project-row project-row--{{ project.slug }}" aria-labelledby="{{ project.slug }}-title" tabindex="-1">
           <div class="project-row__copy">
-            <p class="label">{{ project.area }}</p>
+            <p class="label">{{ project.area | escape }}</p>
             <h3 id="{{ project.slug }}-title">{{ project.title | escape }}</h3>
-            <p class="project-question">{{ project.question }}</p>
-            <p class="project-contribution">{{ project.contribution }}</p>
+            <p class="project-question">{{ project.question | escape }}</p>
+            <p class="project-contribution">{{ project.contribution | escape }}</p>
             {% if project.highlights %}
             <dl class="project-highlights">
               {% for metric in project.highlights %}
@@ -61,18 +69,10 @@ description: "Aaditya Mandal brings quantitative economics and hands-on operatio
               {% endfor %}
             </dl>
             {% endif %}
-            {% if project.demo %}
-            <div class="actions">
-              <a class="button button--primary" href="{{ project.demo }}">{{ project.demo_label | escape }}</a>
-              <a class="button" href="{{ project.url | relative_url }}">Read case study<span class="sr-only"> for {{ project.title | escape }}</span></a>
-            </div>
-            {% else %}
-            <a class="button project-row__link" href="{{ project.url | relative_url }}">Read case study<span class="sr-only"> for {{ project.title | escape }}</span></a>
-            {% endif %}
+            {% include project-links.html project=project %}
           </div>
           <div class="project-row__media">
             {% include project-visual.html project=project %}
-            {% include project-folder.html project=project %}
           </div>
         </article>
         {% endfor %}

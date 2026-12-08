@@ -1,0 +1,9 @@
+<div class="project-row__actions">
+  {% if include.project.demo %}
+  <a class="button button--primary" href="{{ include.project.demo }}">{{ include.project.demo_label | escape }}</a>
+  {% endif %}
+  <a class="button{% unless include.project.demo %} button--primary{% endunless %} project-case-link" href="{{ include.project.url | relative_url }}">Read case study<span class="sr-only"> for {{ include.project.title | escape }}</span></a>
+  {% if include.project.dashboard %}<a href="{{ include.project.dashboard }}">Tableau dashboard</a>{% endif %}
+  {% if include.project.repository %}<a href="{{ include.project.repository }}">Project repository</a>{% endif %}
+  {% if include.project.reference %}<a href="{{ include.project.reference }}">{{ include.project.reference_label | escape }}</a>{% endif %}
+</div>

@@ -1,11 +1,6 @@
 import { enhanceDashboardZoom, enhanceCaseIndex, enableCaseStudyMotion } from "./case-study-interactions";
 
-import { enhanceLiquidMetal } from "./liquid-metal-controls";
-import { enhanceHeroHandoff } from "./portfolio-motion";
-
 const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-enhanceLiquidMetal(motion);
-enhanceHeroHandoff(motion);
 enhanceDashboardZoom();
 enhanceCaseIndex();
 enableCaseStudyMotion(motion);
