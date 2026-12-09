@@ -52,6 +52,10 @@ metrics:
   </section>
 </div>
 
+{% assign leaderboard_excerpt = '/assets/img/advertising-leaderboard-excerpt.png' %}
+{% assign leaderboard_excerpt_url = leaderboard_excerpt | relative_url %}
+{% include case-image.html image=leaderboard_excerpt alt='Cropped Kaggle leaderboard row showing Team Pink in fourth place with a score of 0.79445.' width=1748 height=100 caption='Team Pink’s row from the Kaggle leaderboard. The final private standings confirmed fourth of 20 teams and a ROC-AUC of 0.79445.' source=leaderboard_excerpt_url source_label='Open full-size crop' id='leaderboard-screenshot' %}
+
 <section class="case-limitations" aria-labelledby="limits">
   <h2 id="limits" tabindex="-1">What a campaign would still need to test</h2>
   <p>The competition measured ranking quality on one coursework dataset. A new campaign would need to check that the ranking holds up for its audience and ad inventory. It would also need to check calibration before interpreting the scores as click probabilities.</p>
