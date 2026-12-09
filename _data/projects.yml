@@ -195,21 +195,21 @@
   visual_caption: The Tableau dashboard shows full-portfolio policy and loss simulations. The holdout results are measured separately.
 - slug: advertising-click-through
   title: Advertising Click-Through Prediction
-  area: Marketing analytics
+  area: Competitive machine learning & marketing analytics
   short_area: Advertising
-  question: How can a marketing team rank ad opportunities when only a small fraction of impressions receive a click?
-  contribution: I built our Purdue team’s final rank blend of bagged XGBoost and spline logistic regression, tested it with stratified ROC-AUC, and reproduced the submitted predictions to numerical precision.
+  question: How accurately can a model rank ad impressions when only 1.35% of training impressions receive a click?
+  contribution: I built and validated our Purdue team’s final blend of bagged XGBoost and spline logistic regression. We placed fourth on the final private leaderboard with a ROC-AUC of 0.79445.
   url: /projects/advertising-click-through/
   highlights:
+    - { value: "4th", label: Final private leaderboard rank }
+    - { value: "0.79445", label: Private leaderboard ROC-AUC }
     - { value: "80,000", label: Training and test impressions }
-    - { value: "34", label: Predictors }
-    - { value: "1.35%", label: Observed training click rate }
-  preview: /assets/img/advertising-training-click-rate.webp
-  preview_label: Class imbalance
-  preview_alt: Proportional bar showing 809 clicked and 59,191 unclicked impressions among 60,000 training impressions, an observed click rate of 1.35%.
+  preview: /assets/img/advertising-final-leaderboard.webp
+  preview_label: Competition result
+  preview_alt: "Purdue QM 571 team result. Fourth of 20 teams on the final private leaderboard, with a ROC-AUC of 0.79445."
   preview_width: 1440
   preview_height: 800
-  visual_caption: A class-imbalance chart from the final training aggregate. Only 809 of 60,000 impressions received a click.
+  visual_caption: A summary of our team’s result in the Fall 2026 Purdue QM 571 competition.
   workflow_title: Click prediction workflow
   workflow_alt: Prepare ad impression data within each validation fold, compare models with ROC-AUC, and combine the model rankings for submission.
   workflow:

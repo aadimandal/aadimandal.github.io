@@ -3,47 +3,56 @@ layout: case-study
 title: Advertising Click-Through Prediction
 project: advertising-click-through
 permalink: /projects/advertising-click-through/
-description: "A Purdue QM 571 team project on ranking ad impressions by click likelihood using stratified validation and a model ensemble."
-lede: "A rank-blended model for identifying likely ad clicks, developed on 60,000 training impressions with a 1.35% observed click rate and submitted for 20,000 held-out impressions."
-metrics_label: Dataset
+description: "How a rank blend of bagged XGBoost and spline logistic regression took fourth on the final private Purdue QM 571 leaderboard with a ROC-AUC of 0.79445."
+lede: "Our Purdue Data Mining team placed fourth out of 20 teams on the final private leaderboard. I built the rank-blended model we submitted to predict which ad impressions would receive a click."
+metrics_label: Results
 metrics:
-  - value: "60,000"
-    label: Training impressions
-    animate: true
-  - value: "20,000"
-    label: Test impressions
-  - value: "1.35%"
-    label: Observed training click rate
+  - value: "4th"
+    label: Final private leaderboard rank
+  - value: "0.79445"
+    label: Private leaderboard ROC-AUC
+  - value: "80,000"
+    label: Training and test impressions
 ---
 <div class="case-grid">
   <section aria-labelledby="problem">
-    <h2 id="problem" tabindex="-1">A ranking problem with few positive examples</h2>
-    <p>In Purdue’s QM 571 Data Mining course, our team used 34 predictors to estimate the likelihood that an ad impression would lead to a click. Just 809 training impressions recorded a click. A good ranking could help a marketing team decide which impressions to prioritize for further testing.</p>
+    <h2 id="problem" tabindex="-1">Ranking impressions when clicks are rare</h2>
+    <p>We had 60,000 labeled training impressions, 20,000 unlabeled test impressions and 34 predictors. Only 809 training impressions recorded a click (1.35%). A model that always predicted no click would have been right on 98.65% of the training examples, yet it would give a campaign team no way to prioritize impressions.</p>
   </section>
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
-    <p>I trained the bagged XGBoost and spline logistic regression models, combined their percentile ranks, and tested the blend on two sets of stratified folds. I rebuilt the final submission pipeline and matched the archived predictions to numerical precision. Our team selected the submission using the validation comparison.</p>
+    <p>I compared candidate models across two sets of stratified folds, trained the bagged XGBoost and spline logistic models, and developed the final percentile-rank blend. I then rebuilt the submission pipeline and reproduced the archived predictions to numerical precision. Our team chose the entry using the validation comparison.</p>
   </section>
 </div>
+
+{% include case-image.html image='/assets/img/advertising-training-click-rate.webp' alt='Of 60,000 training impressions, 809 received a click (1.35%) and 59,191 did not.' width=1440 height=800 caption='The training data contained roughly one click for every 74 impressions.' id='class-imbalance' %}
 
 {% assign advertising = site.data.projects | where: 'slug', page.project | first %}
 <figure id="workflow" class="case-figure" tabindex="-1" data-workflow-beam>
   {% include workflow.html project=advertising %}
-  <figcaption>The final model combined rankings from two model families after we compared candidates on the same validation splits.</figcaption>
+  <figcaption>The final submission combined percentile ranks from two model families after we compared them on the same validation splits.</figcaption>
 </figure>
 
 <div class="case-grid case-analysis" id="method" tabindex="-1">
   <section aria-labelledby="evidence">
-    <h2 id="evidence">Checking a ranking across two sets of folds</h2>
-    <p>We compared logistic regression, random forest, gradient boosting, and XGBoost before testing blends. Stratified five-fold validation kept positive examples represented in each fold. We used ROC-AUC to measure how often a clicked impression ranked ahead of an unclicked one and tested finalists on a second set of splits.</p>
+    <h2 id="evidence">How we validated the ranking</h2>
+    <p>We compared logistic regression, random forest, gradient boosting and XGBoost. Stratified five-fold cross-validation kept clicks represented in each fold. I fit preprocessing on each training fold before applying it to held-out rows. We evaluated finalists on a second set of splits and used ROC-AUC to assess how often a clicked impression ranked above an unclicked one.</p>
   </section>
   <section aria-labelledby="decision">
-    <h2 id="decision">Why blend ranks?</h2>
-    <p>We chose a blend of bagged XGBoost and spline logistic regression. The trees could capture interactions between predictors, and the splines let continuous predictors have nonlinear effects. We fit each pipeline’s preprocessing within its training folds and combined percentile ranks so the two scoring scales could be compared directly.</p>
+    <h2 id="decision">Why combine percentile ranks?</h2>
+    <p>I averaged five XGBoost fits to reduce dependence on any one fit. The trees could capture interactions between predictors, while the spline logistic model captured smooth nonlinear effects in continuous variables. Converting their scores to percentile ranks put the two models on a common scale before blending.</p>
+  </section>
+  <section aria-labelledby="competition-result">
+    <h2 id="competition-result">Final competition result</h2>
+    <p>Our submission earned 0.79445 ROC-AUC and ranked fourth of 20 teams on the final private leaderboard for the Fall 2026 QM 571 project. The leaderboard score came from the competition’s private test split. The cross-validation folds came from the labeled training data and guided model selection.</p>
+  </section>
+  <section aria-labelledby="campaign-use">
+    <h2 id="campaign-use">How a campaign could use the ranking</h2>
+    <p>A marketing team could use the ranking to prioritize ad opportunities under a fixed budget and test different cutoffs against its existing strategy. The experiment would need to measure downstream conversions or value alongside clicks before deciding where to allocate more spending.</p>
   </section>
 </div>
 
 <section class="case-limitations" aria-labelledby="limits">
   <h2 id="limits" tabindex="-1">What a campaign would still need to test</h2>
-  <p>We evaluated ranking quality on one coursework dataset. A marketing team would need to validate the ranking on later campaigns and test whether using it improves a decision tied to conversion or spending.</p>
+  <p>The competition measured ranking quality on one coursework dataset. A new campaign would need to check that the ranking holds up for its audience and ad inventory. It would also need to check calibration before interpreting the scores as click probabilities.</p>
 </section>
