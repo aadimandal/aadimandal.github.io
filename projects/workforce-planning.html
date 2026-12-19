@@ -22,8 +22,18 @@ metrics:
   <section aria-labelledby="role">
     <h2 id="role">My contribution</h2>
     <p>I designed the integration contracts and data catalog for booking, staffing, membership, and finance records. I profiled the data, specified refinements to the planning interface, and compared how staffing choices changed expected coverage and modeled wages. Our team integrated SQL data preparation, quantile forecasts, and mixed-integer optimization in the Python desktop application.</p>
+    <p><a class="button button--compact" href="https://workforceplanningindustrypracticum.netlify.app/">Explore the team’s project website</a></p>
   </section>
 </div>
+
+{% include case-image.html
+  image='/assets/img/practicum-website-calculator.jpg'
+  width=1158 height=428
+  alt='Staffing calculator chart with demand above the eight-trainer limit at 12:30, 1:00, and 1:30 p.m.'
+  caption='In this simulated day, lowering the staffing limit from ten trainers to eight cuts estimated wages for active hours from $700 to $660, but leaves three half-hours short of the staffing needed to meet demand.'
+  source='https://workforceplanningindustrypracticum.netlify.app/#demo'
+  source_label='Try the staffing calculator'
+%}
 
 {% assign workforce_planning = site.data.projects | where: 'slug', page.project | first %}
 <figure id="workflow" class="case-figure" tabindex="-1">
